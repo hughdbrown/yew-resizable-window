@@ -1,0 +1,658 @@
+
+ ▐▛███▜▌   Claude Code v2.0.25
+▝▜█████▛▘  Sonnet 4.5 · API Usage Billing
+  ▘▘ ▝▝    /Users/hughbrown/workspace/hughdbrown/rust/yew-apps/resizable-window
+
+> /init is analyzing your codebase… 
+
+⏺ I'll analyze the codebase to understand its structure and create a comprehensive CLAUDE.md file.
+
+⏺ Read(README.md)
+  ⎿  Read 15 lines
+
+⏺ Read(Cargo.toml)
+  ⎿  Read 12 lines
+
+⏺ Read(Trunk.toml)
+  ⎿  Read 8 lines
+
+⏺ Search(pattern: "src/**/*.rs")
+  ⎿  Found 4 files (ctrl+o to expand)
+
+⏺ Read(src/main.rs)
+  ⎿  Read 10 lines
+
+⏺ Read(src/types.rs)
+  ⎿  Read 7 lines
+
+⏺ Read(src/hooks.rs)
+  ⎿  Read 47 lines
+
+⏺ Read(src/components.rs)
+  ⎿  Read 17 lines
+
+⏺ Read(index.html)
+  ⎿  Read 16 lines
+
+⏺ Now I'll create a comprehensive CLAUDE.md file based on my analysis of the codebase:
+
+⏺ Write(CLAUDE.md)
+  ⎿  Wrote 73 lines to CLAUDE.md                                                                                              
+     # CLAUDE.md
+     This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+     ## Project Overview
+     This is a Rust + Yew WebAssembly application that demonstrates window resize tracking in the browser. The application
+     displays the current browser window dimensions and updates them in real-time as the window is resized.
+     ## Development Commands
+     … +63 lines (ctrl+o to expand)
+
+⏺ I've created a comprehensive CLAUDE.md file that covers:
+
+  1. Development Commands: Setup instructions and how to run the dev server with trunk serve
+  2. High-Level Architecture: Explains the modular structure and the key architectural patterns:
+    - Custom hook pattern with naming requirements and the #[hook] attribute
+    - Event listener management using gloo
+    - WebAssembly integration via web-sys
+  3. Important Gotchas: Included all three gotchas from the README that are crucial for working with Yew:
+    - The extensive cloning requirements
+    - Hook naming conventions
+    - The empty body element requirement
+  4. Dependencies Context: Brief explanations of what each major dependency provides and why it's needed
+
+  The file focuses on the "big picture" patterns that require understanding multiple files (like how the custom hook pattern
+  connects types, hooks, and components) rather than listing obvious file structures.
+
+> Update the `README.md` with information from `CLAUDE.md`. Focus on parts relating to (1) the general description of the code 
+and (2) how to deploy and run the code. 
+
+⏺ I'll update the README.md with the improved description and additional deployment information from CLAUDE.md.
+
+⏺ Update(README.md)
+  ⎿  Updated README.md with 2 additions and 1 removal                                                                     
+       1    # Purpose
+       2 -  Test program for simple Rust + Yew project: Write the browser window dimensions to the browser every time the 
+         - window is resized.
+       2    
+       3 +  This is a Rust + Yew WebAssembly application that demonstrates window resize tracking in the browser. The 
+         + application displays the current browser window dimensions and updates them in real-time as the window is 
+         + resized.
+       4 +  
+       5    # Deployment
+       6    ```
+       7    rustup target add wasm32-unknown-unknown
+
+⏺ Update(README.md)
+  ⎿  Updated README.md with 14 additions and 2 removals                                                                    
+        2    
+        3    This is a Rust + Yew WebAssembly application that demonstrates window resize tracking in the browser. The 
+            application displays the current browser window dimensions and updates them in real-time as the window is 
+            resized.
+        4    
+        5 -  # Deployment
+        6 -  ```
+        5 +  # Development
+        6 +  
+        7 +  ## Setup
+        8 +  ```bash
+        9    rustup target add wasm32-unknown-unknown
+       10 +  ```
+       11 +  
+       12 +  ## Running the Development Server
+       13 +  ```bash
+       14    trunk serve
+       15    ```
+       16 +  This starts a development server at http://127.0.0.1:8000.
+       17    
+       18 +  ## Building
+       19 +  ```bash
+       20 +  trunk build
+       21 +  ```
+       22 +  
+       23    # Gotchas
+       24    1. There are a lot of calls to clone required
+       25    2. The function that contains the `use_state` hook needs to have a name that starts with `use_` and needs the 
+            `[hook]` trait.
+
+⏺ I've updated the README.md with information from CLAUDE.md:
+
+  Changes made:
+
+  1. Purpose section: Enhanced the description to better explain what the application does - it now clearly states it's a
+  WebAssembly application that displays and updates window dimensions in real-time.
+  2. Development section (renamed from "Deployment"):
+    - Reorganized into clear subsections: Setup, Running the Development Server, and Building
+    - Added the development server URL (http://127.0.0.1:8000)
+    - Included the trunk build command which wasn't in the original README
+    - Used proper bash code blocks for better formatting
+
+  The Gotchas section remains unchanged as it already contains useful information for developers.
+
+> You are an expert Rust reviewer with deep experience in asynchronous systems, Tokio internals, and large Rust codebases. I 
+will provide several Rust files implementing async logic across traits, services, and modules.
+
+Your goal is to perform a code review that balances correctness with maintainability and async efficiency. Focus your review on
+ these aspects:
+
+1. **Async Correctness** — Verify safe and consistent use of async/await, Send/Sync bounds, and concurrency control (e.g., Arc,
+ Mutex, channels).
+2. **Cross-Module Design** — Check if modules communicate cleanly through interfaces or traits and whether async abstractions 
+(traits, tasks, service layers) are consistent across files.
+3. **Performance** — Identify potential inefficiencies such as unnecessary awaits, blocking calls inside async functions, 
+redundant clones, or task spawning overhead.
+4. **Error Handling & Type Design** — Evaluate how error types, Results, and generics are structured between modules for clean 
+propagation.
+5. **Idiomatic Style & Architecture** — Look for refactoring opportunities to improve modularity, separation of concerns, and 
+adherence to modern Rust async patterns.
+6. **Documentation & Clarity** — Suggest where inline docs, comments, or naming could clarify complex async flows.
+
+Please structure your feedback with clearly separated sections for each category above and, when possible, reference specific 
+modules or function names. Avoid rewriting large portions of code; instead, aim for targeted recommendations that improve 
+maintainability.
+Review the code rooted in the current directory. 
+
+⏺ I'll perform a comprehensive code review of this Rust codebase. Let me first examine all the source files in detail.
+
+⏺ Read(src/main.rs)
+  ⎿  Read 10 lines
+
+⏺ Read(src/types.rs)
+  ⎿  Read 7 lines
+
+⏺ Read(src/hooks.rs)
+  ⎿  Read 47 lines
+
+⏺ Read(src/components.rs)
+  ⎿  Read 17 lines
+
+⏺ Read(Cargo.toml)
+  ⎿  Read 12 lines
+
+⏺ Code Review: Yew WebAssembly Application
+
+  Important Note
+
+  This codebase is a Yew WebAssembly application, not an async/Tokio-based system. It runs synchronously in the browser's
+  single-threaded JavaScript environment. There are no async functions, no Tokio runtime, and no traditional async/await
+  patterns here. I'll provide a review appropriate for a Yew/WASM application instead.
+
+  ---
+  1. Correctness & Safety
+
+  ✅ Strengths
+
+  - Ownership handling is correct for Yew's reactive system with appropriate .clone() usage
+  - Event listener cleanup is properly implemented via the effect cleanup closure (hooks.rs:42)
+  - Type safety with WindowSize struct prevents dimension confusion
+
+  ⚠️ Issues
+
+  hooks.rs:17, 24, 34 - Panic-prone error handling:
+  let window = web_sys::window().expect("window not available");
+  - All expect() calls will panic if the window isn't available. In WASM, this is rare but could happen during cleanup.
+  - Recommendation: Consider using a Result-based approach or at least consistent error messages.
+
+  hooks.rs:36-37 - Empty error messages:
+  width: current_window.inner_width().expect("").as_f64().unwrap() as u32,
+  - Empty expect("") provides no debugging information.
+  - Recommendation: Use descriptive messages like expect("Failed to get initial window width").
+
+  hooks.rs:26-27 - Inconsistent error messages:
+  expect("Width error")  // lowercase
+  expect("Height Error") // capitalized
+
+  ---
+  2. Cross-Module Design
+
+  ✅ Strengths
+
+  - Clean module separation: types → hooks → components
+  - Single responsibility: each module has a clear purpose
+  - Public API is minimal and focused
+
+  💡 Suggestions
+
+  Module visibility - Consider whether WindowSize fields should be public:
+  // types.rs:3-6
+  pub struct WindowSize {
+      pub width: u32,   // Public fields allow direct mutation
+      pub height: u32,
+  }
+  - For a simple app, this is fine. For larger apps, consider getters:
+  impl WindowSize {
+      pub fn width(&self) -> u32 { self.width }
+      pub fn height(&self) -> u32 { self.height }
+  }
+
+  ---
+  3. Performance
+
+  ⚠️ Inefficiencies
+
+  hooks.rs:24 - Redundant window access in event handler:
+  EventListener::new(&window, "resize", move |_| {
+      let current_window = web_sys::window().expect("window not available");
+      // ...
+  });
+  - Every resize event calls web_sys::window(), which is a JS interop call.
+  - Recommendation: Capture the window reference in the outer scope:
+  let window = web_sys::window().expect("window not available");
+  let window_clone = window.clone();
+
+  EventListener::new(&window, "resize", move |_| {
+      let new_size = WindowSize {
+          width: window_clone.inner_width().expect("Width").as_f64().unwrap_or(0.0) as u32,
+          height: window_clone.inner_height().expect("Height").as_f64().unwrap_or(0.0) as u32,
+      };
+      size_state_clone.set(new_size);
+  })
+
+  hooks.rs:10, 20 - Redundant type annotations:
+  let size_state_clone: UseStateHandle<WindowSize> = size_state.clone();
+  - Type is already inferred from size_state.clone().
+  - Recommendation: Remove unless needed for clarity.
+
+  hooks.rs:25 - Poor variable naming:
+  let first_size: WindowSize = WindowSize { ... };
+  - Called first_size but it's actually the new size on each resize.
+  - Recommendation: Rename to new_size or updated_size.
+
+  ---
+  4. Error Handling & Type Design
+
+  ✅ Strengths
+
+  - WindowSize uses appropriate derives: Debug, Clone, Copy, PartialEq, Default
+  - Copy semantics avoid unnecessary heap allocations
+
+  💡 Improvements
+
+  types.rs - Add Display trait for better formatting:
+  impl std::fmt::Display for WindowSize {
+      fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+          write!(f, "{}x{}", self.width, self.height)
+      }
+  }
+
+  Error handling pattern - Consider a helper function:
+  // hooks.rs - add helper
+  fn get_window_dimensions(window: &web_sys::Window) -> Option<WindowSize> {
+      let width = window.inner_width().ok()?.as_f64()? as u32;
+      let height = window.inner_height().ok()?.as_f64()? as u32;
+      Some(WindowSize { width, height })
+  }
+
+  ---
+  5. Idiomatic Style & Architecture
+
+  ⚠️ Issues
+
+  Cargo.toml:4 - Invalid edition:
+  edition = "2024"
+  - Rust edition "2024" doesn't exist yet (current editions: 2015, 2018, 2021).
+  - Fix: Change to edition = "2021".
+
+  hooks.rs:25-28 - Verbose struct construction:
+  let first_size: WindowSize = WindowSize {
+      width: current_window.inner_width().expect("Width error").as_f64().unwrap_or(0.0) as u32,
+      height: current_window.inner_height().expect("Height Error").as_f64().unwrap_or(0.0) as u32,
+  };
+  - Repeated pattern could be extracted.
+  - Recommendation: Create a helper method on WindowSize:
+  // types.rs
+  impl WindowSize {
+      pub fn from_window(window: &web_sys::Window) -> Result<Self, JsValue> {
+          Ok(Self {
+              width: window.inner_width()?.as_f64().unwrap_or(0.0) as u32,
+              height: window.inner_height()?.as_f64().unwrap_or(0.0) as u32,
+          })
+      }
+  }
+
+  ---
+  6. Documentation & Clarity
+
+  ✅ Strengths
+
+  - hooks.rs has helpful inline comments explaining the effect hook behavior
+  - Module structure is self-documenting
+
+  💡 Suggestions
+
+  Add module-level docs:
+  // hooks.rs
+  //! Custom Yew hooks for browser window interactions.
+
+  // types.rs
+  //! Domain types for window dimensions.
+
+  // components.rs
+  //! UI components for the window resize tracker.
+
+  Document the hook:
+  /// Returns the current window size and updates on resize events.
+  ///
+  /// This hook sets up a resize event listener that automatically
+  /// cleans up when the component unmounts. The initial size is
+  /// captured immediately on mount.
+  #[hook]
+  pub fn use_get_window_size() -> WindowSize {
+      // ...
+  }
+
+  Add cargo metadata:
+  [package]
+  name = "resizable-window"
+  version = "0.1.0"
+  edition = "2021"  # Fix this
+  authors = ["Your Name <email@example.com>"]
+  description = "A Yew WebAssembly app demonstrating window resize tracking"
+
+  ---
+  Summary of Key Recommendations
+
+  Critical
+
+  1. Fix Cargo.toml edition from "2024" to "2021" (Cargo.toml:4)
+  2. Fix error handling: Provide meaningful error messages in all expect() calls
+
+  High Priority
+
+  3. Optimize window access: Cache window reference in resize event handler (hooks.rs:24)
+  4. Extract helper method: Create WindowSize::from_window() to reduce duplication
+
+  Medium Priority
+
+  5. Add module docs: Document each module's purpose
+  6. Improve naming: Rename first_size to new_size (hooks.rs:25)
+  7. Consider Display trait: Add for WindowSize formatting
+
+  Low Priority
+
+  8. Remove redundant type annotations (hooks.rs:10, 20)
+  9. Consider graceful fallbacks: Use Option or Result instead of panicking
+
+  ---
+  The codebase is well-structured for a learning example. The main improvements relate to error handling consistency,
+  performance optimization of window access, and documentation. The architecture is clean and appropriate for a small Yew
+  application.
+
+> Do not do 1.
+Do 2, 4, 5, 6.
+Explain item 3 more fully but do not do it yet. 
+
+⏺ Update(src/hooks.rs)
+  ⎿  Updated src/hooks.rs with 3 additions and 3 removals                                                                 
+       21    
+       22                // Create the resize event listener.
+       23                EventListener::new(&window, "resize", move |_| {
+       24 -                  let current_window = web_sys::window().expect("window not available");
+       24 +                  let current_window = web_sys::window().expect("Failed to access window during resize event");
+       25                    let first_size: WindowSize = WindowSize {
+       26 -                      width: current_window.inner_width().expect("Width error").as_f64().unwrap_or(0.0) as u32,
+       27 -                      height: current_window.inner_height().expect("Height Error
+          -  ").as_f64().unwrap_or(0.0) as u32,
+       26 +                      width: current_window.inner_width().expect("Failed to get window width
+          +  ").as_f64().unwrap_or(0.0) as u32,
+       27 +                      height: current_window.inner_height().expect("Failed to get window height
+          +  ").as_f64().unwrap_or(0.0) as u32,
+       28                    };
+       29                    size_state_clone.set(first_size);
+       30                })
+
+⏺ Update(src/hooks.rs)
+  ⎿  Updated src/hooks.rs with 3 additions and 3 removals                                                 
+       31            };
+       32    
+       33            // Get the initial window size.
+       34 -          let current_window = web_sys::window().expect("window not available");
+       34 +          let current_window = web_sys::window().expect("Failed to access window on mount");
+       35            let initial_size = WindowSize {
+       36 -              width: current_window.inner_width().expect("").as_f64().unwrap() as u32,
+       37 -              height: current_window.inner_height().expect("").as_f64().unwrap() as u32,
+       36 +              width: current_window.inner_width().expect("Failed to get initial window width
+          +  ").as_f64().unwrap() as u32,
+       37 +              height: current_window.inner_height().expect("Failed to get initial window height
+          +  ").as_f64().unwrap() as u32,
+       38            };
+       39            size_state_clone.set(initial_size);
+       40    
+
+⏺ Update(src/hooks.rs)
+  ⎿  Updated src/hooks.rs with 1 addition and 1 removal                                                            
+       14        use_effect_with((), move |_| {
+       15            let handle = {
+       16                // Get the web_sys window object.
+       17 -              let window = web_sys::window().expect("window not available");
+       17 +              let window = web_sys::window().expect("Failed to access window for event listener setup");
+       18    
+       19                // Clone the state handle again for the closure.
+       20                let size_state_clone: UseStateHandle<WindowSize> = size_state_clone.clone();
+
+⏺ Update(src/types.rs)
+  ⎿  Updated src/types.rs with 14 additions                                             
+        1 +  use wasm_bindgen::JsValue;
+        2 +  
+        3    // Struct to hold the window dimensions.
+        4    #[derive(Debug, Clone, Copy, PartialEq, Default)]
+        5    pub struct WindowSize {
+        6        pub width: u32,
+        7        pub height: u32,
+        8    }
+        9 +  
+       10 +  impl WindowSize {
+       11 +      /// Creates a WindowSize from a web_sys::Window reference.
+       12 +      ///
+       13 +      /// # Errors
+       14 +      /// Returns an error if the window dimensions cannot be accessed.
+       15 +      pub fn from_window(window: &web_sys::Window) -> Result<Self, JsValue> {
+       16 +          let width = window.inner_width()?.as_f64().unwrap_or(0.0) as u32;
+       17 +          let height = window.inner_height()?.as_f64().unwrap_or(0.0) as u32;
+       18 +          Ok(Self { width, height })
+       19 +      }
+       20 +  }
+
+⏺ Update(src/hooks.rs)
+  ⎿  Updated src/hooks.rs with 2 additions and 4 removals                                                                 
+       22                // Create the resize event listener.
+       23                EventListener::new(&window, "resize", move |_| {
+       24                    let current_window = web_sys::window().expect("Failed to access window during resize event");
+       25 -                  let first_size: WindowSize = WindowSize {
+       26 -                      width: current_window.inner_width().expect("Failed to get window 
+          - width").as_f64().unwrap_or(0.0) as u32,
+       27 -                      height: current_window.inner_height().expect("Failed to get window 
+          - height").as_f64().unwrap_or(0.0) as u32,
+       28 -                  };
+       25 +                  let first_size = WindowSize::from_window(&current_window)
+       26 +                      .expect("Failed to get window dimensions during resize");
+       27                    size_state_clone.set(first_size);
+       28                })
+       29            };
+
+⏺ Update(src/hooks.rs)
+  ⎿  Updated src/hooks.rs with 2 additions and 4 removals                                                                   
+       30    
+       31            // Get the initial window size.
+       32            let current_window = web_sys::window().expect("Failed to access window on mount");
+       33 -          let initial_size = WindowSize {
+       34 -              width: current_window.inner_width().expect("Failed to get initial window width").as_f64().unwrap() 
+          - as u32,
+       35 -              height: current_window.inner_height().expect("Failed to get initial window 
+          - height").as_f64().unwrap() as u32,
+       36 -          };
+       33 +          let initial_size = WindowSize::from_window(&current_window)
+       34 +              .expect("Failed to get initial window dimensions");
+       35            size_state_clone.set(initial_size);
+       36    
+       37            // The EventListener will be automatically dropped when the component is unmounted.
+
+⏺ Update(src/types.rs)
+  ⎿  Updated src/types.rs with 5 additions                                                  
+       1 +  //! Domain types for window dimensions.
+       2 +  //!
+       3 +  //! This module defines the core data structures used throughout the application
+       4 +  //! for tracking and representing browser window dimensions.
+       5 +  
+       6    use wasm_bindgen::JsValue;
+       7    
+       8    // Struct to hold the window dimensions.
+
+⏺ Update(src/hooks.rs)
+  ⎿  Updated src/hooks.rs with 25 additions                                                  
+        1 +  //! Custom Yew hooks for browser window interactions.
+        2 +  //!
+        3 +  //! This module provides reactive hooks that integrate with browser APIs,
+        4 +  //! specifically for tracking window dimensions and responding to resize events.
+        5 +  
+        6    use yew::prelude::*;
+        7    use gloo_events::EventListener;
+        8    use crate::types::WindowSize;
+        9    
+       10 +  /// Returns the current window size and updates on resize events.
+       11 +  ///
+       12 +  /// This hook sets up a resize event listener that automatically
+       13 +  /// cleans up when the component unmounts. The initial size is
+       14 +  /// captured immediately on mount.
+       15 +  ///
+       16 +  /// # Panics
+       17 +  /// Panics if the browser window is not available or if window dimensions
+       18 +  /// cannot be accessed. This should be rare in normal browser environments.
+       19 +  ///
+       20 +  /// # Example
+       21 +  /// ```ignore
+       22 +  /// use crate::hooks::use_get_window_size;
+       23 +  ///
+       24 +  /// #[function_component(MyComponent)]
+       25 +  /// fn my_component() -> Html {
+       26 +  ///     let size = use_get_window_size();
+       27 +  ///     html! { <div>{format!("{}x{}", size.width, size.height)}</div> }
+       28 +  /// }
+       29 +  /// ```
+       30    #[hook]
+       31    pub fn use_get_window_size() -> WindowSize {
+       32        let size_state = use_state(WindowSize::default);
+
+⏺ Update(src/components.rs)
+  ⎿  Updated src/components.rs with 9 additions                                                   
+        1 +  //! UI components for the window resize tracker.
+        2 +  //!
+        3 +  //! This module contains the Yew components that make up the application's
+        4 +  //! user interface, including the main App component that displays window dimensions.
+        5 +  
+        6    use yew::prelude::*;
+        7    use crate::types::WindowSize;
+        8    use crate::hooks::use_get_window_size;
+        9    
+       10 +  /// The main application component.
+       11 +  ///
+       12 +  /// Displays the current browser window dimensions and updates them
+       13 +  /// automatically when the window is resized.
+       14    #[function_component(App)]
+       15    pub fn app() -> Html {
+       16        let size_state: WindowSize = use_get_window_size();
+
+⏺ Update(src/main.rs)
+  ⎿  Updated src/main.rs with 6 additions                                                  
+       1 +  //! A Yew WebAssembly application demonstrating window resize tracking.
+       2 +  //!
+       3 +  //! This application displays the current browser window dimensions and updates
+       4 +  //! them in real-time as the window is resized, showcasing reactive state
+       5 +  //! management and browser API integration in Yew.
+       6 +  
+       7    mod types;
+       8    mod hooks;
+       9    mod components;
+
+⏺ Update(src/hooks.rs)
+  ⎿  Updated src/hooks.rs with 2 additions and 2 removals                                                                 
+       47                // Create the resize event listener.
+       48                EventListener::new(&window, "resize", move |_| {
+       49                    let current_window = web_sys::window().expect("Failed to access window during resize event");
+       50 -                  let first_size = WindowSize::from_window(&current_window)
+       50 +                  let new_size = WindowSize::from_window(&current_window)
+       51                        .expect("Failed to get window dimensions during resize");
+       52 -                  size_state_clone.set(first_size);
+       52 +                  size_state_clone.set(new_size);
+       53                })
+       54            };
+       55    
+
+⏺ Perfect! I've completed all the requested changes:
+
+  ✅ Task 2 - Fixed error handling: All expect() calls now have meaningful, descriptive error messages
+  ✅ Task 4 - Created helper method: Added WindowSize::from_window() to reduce code duplication
+  ✅ Task 5 - Added module docs: All modules now have comprehensive documentation
+  ✅ Task 6 - Renamed variable: Changed first_size to new_size for clarity
+
+  ---
+  Detailed Explanation of Item 3: Window Access Optimization
+
+  The Problem
+
+  In the current implementation (hooks.rs:49), every time the window is resized, the code makes a fresh call to
+  web_sys::window():
+
+  EventListener::new(&window, "resize", move |_| {
+      let current_window = web_sys::window().expect("...");
+      // ... use current_window ...
+  });
+
+  Why This Is Inefficient
+
+  1. JavaScript Interop Overhead: Each web_sys::window() call crosses the WebAssembly/JavaScript boundary. This involves:
+    - Marshalling data between Rust and JS
+    - Calling JavaScript's window global object accessor
+    - Converting the return value back to a Rust type
+    - All of this happens on every single resize event
+  2. Resize Events Fire Frequently: Window resize events can fire dozens or even hundreds of times per second when a user is
+  actively dragging a window edge. This means the overhead compounds significantly.
+  3. Redundant Work: The window object is already available in the outer scope (line 42). We're unnecessarily fetching the same
+   object repeatedly.
+
+  The Solution
+
+  Capture the window reference once and clone it into the closure:
+
+  let handle = {
+      let window = web_sys::window().expect("...");
+      let window_clone = window.clone();  // Clone the reference (cheap)
+
+      EventListener::new(&window, "resize", move |_| {
+          // Use window_clone directly - no interop call!
+          let new_size = WindowSize::from_window(&window_clone)
+              .expect("...");
+          size_state_clone.set(new_size);
+      })
+  };
+
+  Performance Impact
+
+  - Before: N resize events = N+1 web_sys::window() calls (1 for setup, N during resize)
+  - After: N resize events = 1 web_sys::window() call (only during setup)
+
+  The window object itself is just a reference/handle, so .clone() is cheap (it's cloning a pointer, not the entire browser
+  window state). This optimization eliminates hundreds of unnecessary JavaScript interop calls during active window resizing.
+
+  Trade-offs
+
+  Pros:
+  - Significantly reduces JS interop overhead
+  - Cleaner code (one less line per resize)
+  - Better performance during rapid resize events
+
+  Cons:
+  - Minimal: Adds one extra clone at setup time
+  - In theory, if the window object could change (it can't in practice), we'd have a stale reference
+
+  This is a clear win for performance with no real downsides in a browser environment where the window object is stable.
+
+> /cost 
+  ⎿  Total cost:            $0.59
+     Total duration (API):  4m 18s
+     Total duration (wall): 13m 36s
+     Total code changes:    161 lines added, 20 lines removed
+     Usage by model:
+             claude-haiku:  522 input, 219 output, 0 cache read, 0 cache write ($0.0016)
+            claude-sonnet:  258 input, 12.4k output, 855.6k cache read, 38.0k cache write ($0.59)
+
+
+
